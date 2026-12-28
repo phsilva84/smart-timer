@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Smart Timer</title>
+    <meta name="description" content="Timer de rounds e exercícios para abrir no celular e espelhar na TV." />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a469b" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+  </head>
+  <body>
+    <main id="setup">
+      <header>
+        <h1>Smart Timer</h1>
+        <div class="choice" id="mode" role="group" aria-label="Tipo de treino"></div>
+      </header>
+
+      <section id="roundsPanel" aria-label="Rounds">
+        <div class="presets" id="presets" role="group" aria-label="Protocolos prontos"></div>
+        <div class="fields" id="roundsFields"></div>
+      </section>
+
+      <section id="circuitPanel" aria-label="Exercícios">
+        <ol id="exercises"></ol>
+        <button type="button" id="addExercise">Adicionar exercício</button>
+        <div class="fields" id="circuitFields"></div>
+      </section>
+
+      <div class="launch">
+        <p>Duração total <output id="total"></output></p>
+        <button type="button" id="start">Iniciar treino</button>
+        <p class="hint">Para preencher a TV, deixe o celular na horizontal.</p>
+      </div>
+
+      <section class="sound" aria-labelledby="soundTitle">
+        <h2 id="soundTitle">Sons</h2>
+        <div class="option"><span>Início e fim</span><div class="choice" id="sound" role="group" aria-label="Som de início e fim"></div></div>
+        <div class="option"><span>Aviso final</span><div class="choice" id="warning" role="group" aria-label="Aviso final"></div></div>
+        <div class="fields" id="soundFields"></div>
+        <p class="hint">Se o som chegar atrasado na TV, aumente a antecipação até o bipe bater com a luz.</p>
+        <div class="sync"><div id="lamp"></div><button type="button" id="sync">Testar som e luz</button></div>
+      </section>
+    </main>
+
+    <div id="stage" hidden>
+      <div class="screen">
+        <div class="face">
+          <div class="top"><strong id="label"></strong><span id="position"></span></div>
+          <div id="clock" role="timer"></div>
+          <div class="bottom"><span id="next"></span><span id="detail"></span></div>
+        </div>
+        <div id="bar"></div>
+      </div>
+      <p id="notice" role="status" hidden></p>
+      <div id="controls">
+        <button type="button" id="previous">Voltar</button>
+        <button type="button" id="toggle">Pausar</button>
+        <button type="button" id="skip">Pular</button>
+        <button type="button" id="exit">Sair</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
