@@ -68,25 +68,28 @@ No MVP, a mesma tela serve ao operador, no celular, e a quem olha para a TV.
 
 ## 6. Stack e Modelo de Estado
 
-- **Stack:** app web para navegador de celular. O framework ainda não foi definido.
+- **Stack:** app web para navegador de celular em TypeScript e Vite, sem framework de interface. A lógica do treino não depende da tela, então adotar um framework depois mexe só em `src/ui`.
+- **Uso sem internet:** o app é instalável (PWA) e guarda tudo no aparelho depois da primeira visita.
 - **Estado do app (JSON):** referência para a lógica interna. No MVP nada é transmitido; na etapa 2, o mesmo formato pode servir para sincronizar a tela da TV.
 
 ```json
 {
   "mode": "workout | karate",
-  "state": "idle | prep | running | paused | finished",
+  "state": "idle | running | paused | finished",
+  "phase": "prep | work | rest",
   "clockMs": 180000,
   "round": { "current": 1, "total": 5, "label": "Saco de pancada", "next": "Descanso" },
   "karate": {
     "aka": { "score": 3, "senshu": true, "penalties": 1 },
     "ao": { "score": 1, "senshu": false, "penalties": 0 }
   },
-  "cue": "none | countdown | start | warning_15s | end"
+  "cue": "countdown | start | warning | end | finish"
 }
 ```
 
 ## 7. Escopo Recomendado para o MVP
 
 1. Página simples com timer e gongo, testada com espelhamento na TV.
-2. Timer de rounds, contador sequencial de exercícios com pausas, sinais sonoros e música do usuário com audio ducking.
-3. Modo placar de karatê (AKA/AO, Yuko/Waza-ari/Ippon, penalidades C1–H, Senshu, Atoshi Baraku e regra dos 8 pontos).
+2. Timer de rounds e contador sequencial de exercícios com pausas e sinais sonoros.
+3. Música do usuário com audio ducking.
+4. Modo placar de karatê (AKA/AO, Yuko/Waza-ari/Ippon, penalidades C1–H, Senshu, Atoshi Baraku e regra dos 8 pontos).
